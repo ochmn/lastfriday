@@ -15,6 +15,8 @@ Built for the Zyrelyx Global AI Hackathon. The company, people and figures in th
 
 ## Try it in two minutes
 
+Open **<https://lastfriday-five.vercel.app>**. No sign-in is needed.
+
 1. Press **Rehearse Megan's handover**, then **Rehearse all jobs**. Two of six jobs pass. The stand-in makes 14 supplier payments where Megan made 15.
 2. Under *Convert euro sales*, choose **A rushed answer**, send it and approve it. November now matches, and October fails.
 3. Answer again with **Megan's full answer**. The new note replaces the rushed one, and both months match.
