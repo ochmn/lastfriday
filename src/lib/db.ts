@@ -103,7 +103,9 @@ create table if not exists daily_usage (
 async function connect(): Promise<Db> {
   if (process.env.DATABASE_URL) {
     const { Pool } = await import("pg");
-    const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+    // pg already checks the certificate fully for these modes. Naming the mode keeps that true in its next major version.
+    const connectionString = process.env.DATABASE_URL.replace(/([?&]sslmode=)(?:prefer|require|verify-ca)(?=&|$)/, "$1verify-full");
+    const pool = new Pool({ connectionString, max: 5 });
     // Without a listener, a dropped idle connection would stop the whole process.
     pool.on("error", (error) => console.error("[lastfriday] idle database connection lost", error));
     await pool.query(SCHEMA);
