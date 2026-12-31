@@ -24,7 +24,7 @@ Built for the Zyrelyx Global AI Hackathon. The company, people and figures in th
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   N[Handover notes<br/>append-only versions] --> S[Stand-in agent]
   S -- open file, calculate, submit --> G{{Gateway<br/>policy in code}}
   G -- only files that a note names<br/>and the account may read --> F[(Company files<br/>November, October)]

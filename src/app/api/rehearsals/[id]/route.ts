@@ -10,7 +10,7 @@ export const maxDuration = 300;
 const Action = z.discriminatedUnion("type", [
   z.object({ type: z.literal("run"), task: z.enum(TASK_KEYS).optional() }),
   z.object({ type: z.literal("answer"), questionId: z.string().max(60), answer: z.string().max(2_000) }),
-  z.object({ type: z.literal("edit"), editId: z.string().max(60), approve: z.boolean(), texts: z.array(z.string().max(1_000)).max(3).optional() }),
+  z.object({ type: z.literal("edit"), editId: z.string().max(60), approve: z.boolean(), texts: z.array(z.string().max(1_000)).max(8).optional() }),
   z.object({ type: z.literal("access"), requestId: z.string().max(60), grant: z.boolean() }),
   z.object({ type: z.literal("line"), lineId: z.string().max(12), text: z.string().max(1_000).nullable() }),
 ]);

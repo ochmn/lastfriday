@@ -123,7 +123,7 @@ describe("nothing the leaver wrote gets lost", () => {
 
   it("limits how many rehearsals one visitor can start, without blocking others", async () => {
     await createRehearsal("198.51.100.9");
-    await (await db()).query(`insert into rehearsals (id, visitor) select 'r_x' || n, (select visitor from rehearsals where visitor <> '' order by created_at desc limit 1) from generate_series(1, 99) n`);
+    await (await db()).query(`insert into rehearsals (id, visitor) select 'r_x' || n, (select visitor from rehearsals where visitor <> '' order by created_at desc limit 1) from generate_series(1, 499) n`);
     await expect(createRehearsal("198.51.100.9")).rejects.toThrow(/too many/);
     await expect(createRehearsal("198.51.100.10")).resolves.toMatch(/^r_/);
   });

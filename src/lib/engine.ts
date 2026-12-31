@@ -24,7 +24,7 @@ const LEASE = "5 minutes";
 const MAX_ATTEMPTS_PER_REHEARSAL = 90;
 const MAX_ANSWERS_PER_REHEARSAL = 40;
 const MAX_REHEARSALS_PER_DAY = 2_000;
-const MAX_REHEARSALS_PER_VISITOR = 100;
+const MAX_REHEARSALS_PER_VISITOR = 500;
 /** Share of the daily model allowance that one visitor may use, so one script cannot end the demo for everyone. */
 const VISITOR_SHARE = 0.25;
 
